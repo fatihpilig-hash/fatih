@@ -36,7 +36,7 @@ export function Hero() {
           <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             Mehr Sichtbarkeit.
             <br />
-            Mehr Anfragen.
+            Mehr Kunden.
             <br />
             <span className="text-accent">Mehr Wachstum.</span>
           </h1>
