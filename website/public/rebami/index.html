@@ -69,7 +69,12 @@ textarea{min-height:88px;resize:vertical}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.search{flex:1 1 220px;max-width:320px}
+.search{flex:1 1 260px;max-width:340px}
+.tools-r{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;flex:1 1 100%}
+.vat{display:inline-flex;border:2px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex:none}
+.vat button{min-height:38px;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.vat button[aria-pressed=true]{background:var(--sig);color:#12284A}
+.sliphead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:20px}
 .plate{border:1px solid var(--line);border-radius:8px;padding:28px 26px 24px;display:flex;flex-direction:column;gap:10px;
 background:radial-gradient(circle at 14px 14px,var(--rivet) 3.5px,transparent 4px),radial-gradient(circle at calc(100% - 14px) 14px,var(--rivet) 3.5px,transparent 4px),radial-gradient(circle at 14px calc(100% - 14px),var(--rivet) 3.5px,transparent 4px),radial-gradient(circle at calc(100% - 14px) calc(100% - 14px),var(--rivet) 3.5px,transparent 4px),var(--plate)}
@@ -79,8 +84,8 @@ background:radial-gradient(circle at 14px 14px,var(--rivet) 3.5px,transparent 4p
 .spec{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:2px 0 0;font-size:15px}
 .spec dt{color:var(--muted)}.spec dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
 .pfoot{margin-top:auto;display:grid;gap:14px;padding-top:12px;border-top:1px solid var(--line)}
-.price{display:flex;align-items:baseline;gap:8px}
-.price b{font-size:28px;font-stretch:110%;white-space:nowrap}.price span{color:var(--muted);font-size:15px}
+.price{display:flex;flex-direction:column}
+.price b{font-size:28px;font-stretch:110%;white-space:nowrap;line-height:1.15}.price span{color:var(--muted);font-size:14px}
 @media(max-width:600px){.plate{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 14px;padding:22px 20px 20px}.ico{width:52px;height:52px;grid-row:span 2;align-self:center}.spec,.pfoot{grid-column:1/-1}.spec{margin-top:8px}.pfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}.price{flex-direction:column;gap:0}.price b{font-size:24px;line-height:1.15}.price span{font-size:14px}.pfoot .btn{padding:10px 14px}}
 .note{font-size:14px;color:var(--muted);margin-top:20px}
 .empty{padding:28px;border:2px dashed var(--line);border-radius:8px;font-weight:600}
@@ -297,15 +302,18 @@ dialog h2{font-size:28px;margin-bottom:16px}dialog p{margin-bottom:12px;color:va
   <div class="wrap">
     <div class="intro">
       <h2>Mietpark</h2>
-      <p>Geräte für Bohren und Stemmen, Verdichten, Erdbau, Sägen und Transport. Alle Preise pro Miettag inklusive 19 % MwSt.</p>
+      <p>Geräte für Bohren und Stemmen, Verdichten, Erdbau, Sägen und Transport. Preise pro Miettag mit Maschinenbruchversicherung. Ab 3 Miettagen 10 % und ab 7 Miettagen 20 % günstiger.</p>
     </div>
     <div class="tools">
       <div class="chips" id="chips" role="group" aria-label="Kategorie filtern"></div>
-      <label class="search"><span class="lbl" style="position:absolute;left:-9999px">Gerät suchen</span><input type="search" id="search" placeholder="Gerät suchen, z. B. Rüttelplatte"></label>
+      <div class="tools-r">
+        <div class="vat" role="group" aria-label="Preisanzeige"><button type="button" data-v="brutto" aria-pressed="true">Privat, inkl. MwSt.</button><button type="button" data-v="netto" aria-pressed="false">Gewerbe, zzgl. MwSt.</button></div>
+        <label class="search"><span class="lbl" style="position:absolute;left:-9999px">Gerät suchen</span><input type="search" id="search" placeholder="Gerät suchen, z. B. Rüttelplatte"></label>
+      </div>
     </div>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden>Kein passendes Gerät gefunden. Fragen Sie uns einfach, wir sagen Ihnen, was möglich ist.</p>
-    <p class="note">Zzgl. Kaution je nach Gerät. Verschleißteile wie Bohrkronen und Trennscheiben werden nach Verbrauch berechnet.</p>
+    <p class="note">Maschinenbruchversicherung inklusive, Selbstbeteiligung 500 € je Schaden. Zzgl. Kaution je nach Gerät. Verschleißteile wie Bohrkronen und Trennscheiben werden nach Verbrauch berechnet.</p>
   </div>
 </section>
 
@@ -328,9 +336,9 @@ dialog h2{font-size:28px;margin-bottom:16px}dialog p{margin-bottom:12px;color:va
         <div class="legend"><span><i style="background:var(--field)"></i>frei</span><span><i style="background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 7px)"></i>vermietet</span><span><i style="background:var(--sig);border-color:var(--sig)"></i>Ihr Zeitraum</span></div>
         <p class="status" id="status" aria-live="polite"></p>
         <div class="slip">
-          <h3>Mietschein</h3>
+          <div class="sliphead"><h3>Mietschein</h3><div class="vat" role="group" aria-label="Preisanzeige"><button type="button" data-v="brutto" aria-pressed="true">Privat, inkl. MwSt.</button><button type="button" data-v="netto" aria-pressed="false">Gewerbe, zzgl. MwSt.</button></div></div>
           <dl class="sum" id="sum"></dl>
-          <p class="sumnote">Richtpreis inkl. MwSt. Den Endpreis und die Kaution nennen wir mit der Bestätigung.</p>
+          <p class="sumnote">Richtpreis. Den Endpreis und die Kaution nennen wir mit der Bestätigung.</p>
         </div>
       </div>
       <div class="sheet-r">
@@ -400,7 +408,8 @@ dialog h2{font-size:28px;margin-bottom:16px}dialog p{margin-bottom:12px;color:va
   <div class="wrap"><div class="faq">
     <div class="intro"><h2>Häufige Fragen</h2></div>
     <details><summary>Was brauche ich bei der Abholung?</summary><p>Einen gültigen Personalausweis oder Reisepass. Je nach Gerät hinterlegen Sie eine Kaution, die Höhe nennen wir Ihnen mit der Bestätigung.</p></details>
-    <details><summary>Wie wird abgerechnet?</summary><p>Pro angefangenem Miettag zum Tagespreis. Für Mieten über eine Woche oder länger machen wir Ihnen gern ein eigenes Angebot.</p></details>
+    <details><summary>Wie wird abgerechnet?</summary><p>Pro angefangenem Miettag. Ab 3 Miettagen wird der Tagespreis um 10 % günstiger, ab 7 Miettagen um 20 %. Für Mieten über mehrere Wochen machen wir Ihnen gern ein eigenes Angebot.</p></details>
+    <details><summary>Ist das Gerät versichert?</summary><p>Ja, im Mietpreis ist eine Maschinenbruchversicherung enthalten. Bei einem Schaden tragen Sie eine Selbstbeteiligung von 500 €.</p></details>
     <details><summary>Reicht mein Führerschein für den Anhänger?</summary><p>Das hängt vom Gesamtgewicht aus Zugfahrzeug und Anhänger ab. Mit Klasse B ist bei 3,5 t Zuggesamtgewicht Schluss, darüber brauchen Sie B96 oder BE. Wir prüfen das bei der Reservierung mit Ihnen.</p></details>
     <details><summary>Ist der Kraftstoff im Preis enthalten?</summary><p>Benzin- und Dieselgeräte bekommen Sie vollgetankt. Bitte geben Sie sie vollgetankt zurück, sonst berechnen wir den Kraftstoff nach Verbrauch.</p></details>
     <details><summary>Was mache ich bei einer Störung auf der Baustelle?</summary><p>Rufen Sie uns direkt an. Wir klären das Problem mit Ihnen und finden eine Lösung, damit Ihre Arbeit weitergeht.</p></details>
@@ -451,18 +460,20 @@ const GERAETE=[
  {id:"kombihammer",n:"Bohr- und Meißelhammer SDS-max",c:"Bohren & Stemmen",p:29,i:"drill",s:[["Bohren bis","Ø 40 mm"],["Gewicht","7 kg"]]},
  {id:"abbruch",n:"Abbruchhammer 30 kg",c:"Bohren & Stemmen",p:45,i:"breaker",s:[["Einsatz","Beton, Estrich"],["Anschluss","230 V"]]},
  {id:"kernbohr",n:"Kernbohrgerät mit Ständer",c:"Bohren & Stemmen",p:49,i:"core",s:[["Bohrkrone bis","Ø 250 mm"],["Leistung","2,6 kW"]]},
- {id:"platte90",n:"Rüttelplatte 90 kg",c:"Verdichten",p:39,i:"plate",s:[["Plattenbreite","50 cm"],["Antrieb","Benzin"]]},
- {id:"platte160",n:"Rüttelplatte reversierbar 160 kg",c:"Verdichten",p:59,i:"plate",s:[["Plattenbreite","45 cm"],["Antrieb","Benzin"]]},
+ {id:"platte90",n:"Rüttelplatte 90 kg",c:"Verdichten",p:35,i:"plate",s:[["Plattenbreite","50 cm"],["Antrieb","Benzin"]]},
+ {id:"platte160",n:"Rüttelplatte reversierbar 160 kg",c:"Verdichten",p:49,i:"plate",s:[["Plattenbreite","45 cm"],["Antrieb","Benzin"]]},
  {id:"stampfer",n:"Vibrationsstampfer 68 kg",c:"Verdichten",p:42,i:"rammer",s:[["Stampffuß","28 cm"],["Antrieb","Benzin"]]},
  {id:"minibagger",n:"Minibagger 1,8 t",c:"Erdbau",p:119,i:"excavator",s:[["Grabtiefe","2,3 m"],["Löffel","30 und 60 cm"]]},
  {id:"dumper",n:"Raupendumper 500 kg",c:"Erdbau",p:79,i:"dumper",s:[["Nutzlast","500 kg"],["Breite","78 cm"]]},
  {id:"trenn",n:"Trennschleifer Benzin",c:"Sägen & Trennen",p:32,i:"cutter",s:[["Scheibe","Ø 350 mm"],["Schnitttiefe","12 cm"]]},
- {id:"steinsaege",n:"Steintrennmaschine",c:"Sägen & Trennen",p:49,i:"table",s:[["Schnittlänge","70 cm"],["Kühlung","Wasser"]]},
+ {id:"steinsaege",n:"Steintrennmaschine",c:"Sägen & Trennen",p:39,i:"table",s:[["Schnittlänge","70 cm"],["Kühlung","Wasser"]]},
  {id:"mischer",n:"Betonmischer 160 l",c:"Beton & Ausbau",p:22,i:"mixer",s:[["Trommel","160 l"],["Anschluss","230 V"]]},
  {id:"trockner",n:"Bautrockner",c:"Beton & Ausbau",p:22,i:"dryer",s:[["Entfeuchtung","bis 50 l/Tag"],["Raum bis","125 m²"]]},
  {id:"anhaenger",n:"Kippanhänger 2,7 t",c:"Transport",p:39,i:"trailer",s:[["Ladefläche","2,6 × 1,5 m"],["Gesamtgewicht","2.700 kg"]]}
 ];
 const ZONEN=[{max:10,preis:49},{max:20,preis:79}];
+const VERS={text:"Maschinenbruchversicherung inklusive, Selbstbeteiligung 500 € je Schaden",kurz:"inklusive (SB 500 €)"};
+let netto=false;try{netto=localStorage.getItem("rebami-preise")==="netto"}catch(e){}
 const HOME=[50.8957,6.2836];
 const ORTE=[["Jülich",50.9221,6.3583,"r"],["Linnich",50.9797,6.2672,"r"],["Titz",50.995,6.425,"r"],["Baesweiler",50.9061,6.1874,"l"],["Alsdorf",50.8768,6.1694,"l"],["Würselen",50.8193,6.1294,"l"],["Aachen",50.7753,6.0839,"l"],["Eschweiler",50.8176,6.2717,"b"],["Inden",50.858,6.355,"r"],["Düren",50.8044,6.4924,"r"]];
 
@@ -477,6 +488,14 @@ const fmt=(d,o)=>d.toLocaleDateString("de-DE",o);
 const kurz=d=>fmt(d,{weekday:"short",day:"numeric",month:"short"});
 const today=new Date();today.setHours(0,0,0,0);
 const byId=id=>GERAETE.find(g=>g.id===id)||GERAETE[0];
+const eur2=n=>n.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+"\u202f€";
+const net=b=>Math.round(b/1.19*100)/100;
+const val=b=>netto?net(b):b;
+const fmt2=v=>netto?eur2(v):eur(v);
+const show=b=>fmt2(val(b));
+const cent=v=>Math.round(v*100)/100;
+const mwst=()=>netto?"zzgl. MwSt.":"inkl. MwSt.";
+const satz=(p,t)=>t>=7?Math.round(p*.8):t>=3?Math.round(p*.9):p;
 const km=(la,lo)=>{const x=(lo-HOME[1])*Math.cos(HOME[0]*Math.PI/180)*111.32,y=(HOME[0]-la)*110.57;return{x,y,d:Math.hypot(x,y)}};
 const zone=d=>ZONEN.find(z=>d<=z.max);
 
@@ -486,7 +505,7 @@ $("#wa").href="https://wa.me/"+FIRMA.whatsapp;
 $("[data-f=phone]").textContent=FIRMA.phone;
 $("[data-f=email]").textContent=FIRMA.email;
 $("#year").textContent=today.getFullYear();
-$("[data-minprice]").textContent=eur(Math.min(...GERAETE.map(g=>g.p)));
+const setMin=()=>{$("[data-minprice]").textContent=show(Math.min(...GERAETE.map(g=>g.p)))+(netto?" netto":"")};setMin();
 const opts=GERAETE.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("");
 $("#q-device").innerHTML=opts;$("#bk-device").innerHTML=opts;
 $("#q-date").min=iso(today);$("#q-date").value=iso(addDays(today,1));
@@ -503,7 +522,7 @@ $("#chips").innerHTML=KATS.map(k=>`<button type="button" class="chip" aria-press
 function renderGrid(){
   const q=$("#search").value.trim().toLowerCase();
   const list=GERAETE.filter(g=>(kat==="Alle"||g.c===kat)&&(!q||(g.n+" "+g.c).toLowerCase().includes(q)));
-  $("#grid").innerHTML=list.map(g=>`<article class="plate"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${g.i}"/></svg><p class="cat">${esc(g.c)}</p><h3>${esc(g.n)}</h3><dl class="spec">${g.s.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl><div class="pfoot"><div class="price"><b>ab ${eur(g.p)}</b><span>pro Tag</span></div><button type="button" class="btn btn-ink" data-book="${g.id}">Verfügbarkeit prüfen</button></div></article>`).join("");
+  $("#grid").innerHTML=list.map(g=>`<article class="plate"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${g.i}"/></svg><p class="cat">${esc(g.c)}</p><h3>${esc(g.n)}</h3><dl class="spec">${[...g.s,["ab 3 Miettagen",show(satz(g.p,3))+" pro Tag"],["ab 7 Miettagen",show(satz(g.p,7))+" pro Tag"]].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl><div class="pfoot"><div class="price"><b>${show(g.p)}</b><span>pro Tag, ${mwst()}</span></div><button type="button" class="btn btn-ink" data-book="${g.id}">Verfügbarkeit prüfen</button></div></article>`).join("");
   $("#empty").hidden=list.length>0;
 }
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;kat=b.dataset.k;$$(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));renderGrid()});
@@ -563,12 +582,13 @@ const isLief=()=>$("[name=ueb]:checked").value==="lieferung";
 
 function update(){
   const g=byId(S.id);
-  $("#devprice").textContent=`ab ${eur(g.p)} pro Miettag, inkl. MwSt.`;
+  $("#devprice").textContent=`${show(g.p)} pro Miettag, ab 3 Tagen ${show(satz(g.p,3))}, ab 7 Tagen ${show(satz(g.p,7))}, jeweils ${mwst()}`;
   const tage=S.start&&S.end?Math.round((S.end-S.start)/864e5)+1:0;
   const lp=isLief()?lieferPreis():0;
-  const rows=[["Gerät",g.n],["Zeitraum",tage?`${kurz(S.start)} bis ${kurz(S.end)}`:S.start?`ab ${kurz(S.start)}`:"noch offen"],["Miettage",tage?String(tage):"–"],["Miete",tage?`ab ${eur(tage*g.p)}`:"–"],[isLief()?"Lieferung":"Übergabe",isLief()?(lp===null?"auf Anfrage":eur(lp)):"Abholung, kostenlos"]];
-  const tot=tage?`ab ${eur(tage*g.p+(lp||0))}`:"–";
-  $("#sum").innerHTML=rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")+`<div class="tot"><dt>Gesamt</dt><dd>${esc(tot)}</dd></div>`;
+  const r=tage?satz(g.p,tage):g.p;
+  const rows=[["Gerät",g.n],["Zeitraum",tage?`${kurz(S.start)} bis ${kurz(S.end)}`:S.start?`ab ${kurz(S.start)}`:"noch offen"],["Miettage",tage?String(tage):"–"],["Tagespreis",show(r)+(tage>=7?" (ab 7 Tagen)":tage>=3?" (ab 3 Tagen)":"")],["Miete",tage?fmt2(cent(val(r)*tage)):"–"],[isLief()?"Lieferung":"Übergabe",isLief()?(lp===null?"auf Anfrage":show(lp)):"Abholung, kostenlos"],["Versicherung",VERS.kurz]];
+  const tot=tage?fmt2(cent(cent(val(r)*tage)+(lp?val(lp):0)))+(isLief()&&lp===null?" + Lieferung":""):"–";
+  $("#sum").innerHTML=rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")+`<div class="tot"><dt>Gesamt, ${mwst()}</dt><dd>${esc(tot)}</dd></div>`;
   if(loadErr)status("Die Belegung konnte gerade nicht geladen werden. Sie können trotzdem reservieren, wir prüfen die Verfügbarkeit bei der Bestätigung.",true);
   else if(!S.start)status("Klicken Sie im Kalender auf den ersten Miettag.");
   else if(!S.end)status(`Jetzt den letzten Miettag anklicken (erster Miettag: ${kurz(S.start)}). Für eine Tagesmiete denselben Tag noch einmal.`);
@@ -597,7 +617,7 @@ form.addEventListener("submit",async e=>{
   if(!S.start||!S.end){status("Bitte wählen Sie im Kalender den ersten und den letzten Miettag.",true);$("#buchen").scrollIntoView();return}
   if(first){$("#"+first).focus();return}
   const g=byId(S.id),tage=Math.round((S.end-S.start)/864e5)+1,lp=isLief()?lieferPreis():0;
-  const data={geraet_id:g.id,geraet:g.n,von:iso(S.start),bis:iso(S.end),miettage:tage,tagespreis:g.p,miete_ab:tage*g.p,uebergabe:isLief()?"Lieferung":"Abholung",lieferort:isLief()?$("#f-ort").value:"",lieferadresse:isLief()?v("f-str"):"",lieferpreis:isLief()?lp:0,name:v("f-name"),firma:v("f-firma"),telefon:v("f-tel"),email:v("f-mail"),nachricht:v("f-msg"),gesendet:new Date().toISOString(),quelle:"rebami-website"};
+  const data={geraet_id:g.id,geraet:g.n,von:iso(S.start),bis:iso(S.end),miettage:tage,tagespreis_brutto:satz(g.p,tage),miete_brutto:tage*satz(g.p,tage),miete_netto:Math.round(tage*satz(g.p,tage)/1.19*100)/100,versicherung:VERS.text,preisansicht:netto?"Gewerbe (netto)":"Privat (brutto)",uebergabe:isLief()?"Lieferung":"Abholung",lieferort:isLief()?$("#f-ort").value:"",lieferadresse:isLief()?v("f-str"):"",lieferpreis_brutto:isLief()?lp:0,name:v("f-name"),firma:v("f-firma"),telefon:v("f-tel"),email:v("f-mail"),nachricht:v("f-msg"),gesendet:new Date().toISOString(),quelle:"rebami-website"};
   const btn=$("#send");btn.disabled=true;btn.textContent="Wird gesendet …";
   try{
     if(CONFIG.bookingWebhook){const r=await fetch(CONFIG.bookingWebhook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});if(!r.ok)throw new Error(r.status)}
@@ -611,7 +631,8 @@ form.addEventListener("submit",async e=>{
 $("#again").addEventListener("click",()=>{form.reset();$("#lief").hidden=true;form.hidden=false;$("#done").hidden=true;S.start=null;S.end=null;renderCal();update();$("#bk-device").focus()});
 
 /* Liefergebiet */
-$("#zones").innerHTML=ZONEN.map((z,i)=>{const lo=i?ZONEN[i-1].max:0;const orte=["Aldenhoven",...ORTE.map(o=>[o[0],km(o[1],o[2]).d]).filter(([,d])=>d>lo&&d<=z.max).sort((a,b)=>a[1]-b[1]).map(o=>o[0])].filter((n,j)=>i===0||j>0);return`<tr><td>${i?`${lo} bis ${z.max} km`:`bis ${z.max} km`}<small>${esc(orte.join(", "))}</small></td><td>${eur(z.preis)}</td></tr>`}).join("")+`<tr><td>über ${ZONEN[ZONEN.length-1].max} km</td><td>auf Anfrage</td></tr>`;
+function renderZones(){$("#zones").innerHTML=ZONEN.map((z,i)=>{const lo=i?ZONEN[i-1].max:0;const orte=["Aldenhoven",...ORTE.map(o=>[o[0],km(o[1],o[2]).d]).filter(([,d])=>d>lo&&d<=z.max).sort((a,b)=>a[1]-b[1]).map(o=>o[0])].filter((n,j)=>i===0||j>0);return`<tr><td>${i?`${lo} bis ${z.max} km`:`bis ${z.max} km`}<small>${esc(orte.join(", "))}</small></td><td>${show(z.preis)}</td></tr>`}).join("")+`<tr><td>über ${ZONEN[ZONEN.length-1].max} km</td><td>auf Anfrage</td></tr>`;}
+renderZones();
 const map=$("#map");
 function drawMap(){
   const W=map.clientWidth,H=map.clientHeight;if(!W||!H)return;
@@ -621,7 +642,7 @@ function drawMap(){
   ORTE.forEach(([n,la,lo,side])=>{const p=km(la,lo),x=cx+p.x*s,y=cy+p.y*s;
     const t=side==="l"?`<text x="${x-8}" y="${y+4}" text-anchor="end">${esc(n)}</text>`:side==="b"?`<text x="${x}" y="${y+18}" text-anchor="middle">${esc(n)}</text>`:`<text x="${x+8}" y="${y+4}">${esc(n)}</text>`;
     h+=`<circle cx="${x}" cy="${y}" r="4" class="dot"/>${t}`});
-  ZONEN.forEach((z,i)=>{const a=i?-Math.PI/4:-3*Math.PI/4,x=cx+Math.cos(a)*z.max*s,y=cy+Math.sin(a)*z.max*s,lab=`${z.max} km: ${eur(z.preis)}`,w=lab.length*6.6+16;
+  ZONEN.forEach((z,i)=>{const a=i?-Math.PI/4:-3*Math.PI/4,x=cx+Math.cos(a)*z.max*s,y=cy+Math.sin(a)*z.max*s,lab=`${z.max} km: ${show(z.preis)}`,w=lab.length*6.6+16;
     h+=`<rect class="pill" x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11"/><text class="pilltx" x="${x}" y="${y+4}" text-anchor="middle">${esc(lab)}</text>`});
   h+=`<path d="M${cx} ${cy-10}l10 10-10 10-10-10z" fill="#F7B500" stroke="#12284A" stroke-width="2"/><text class="home" x="${cx-6}" y="${cy+27}" text-anchor="middle">Aldenhoven</text>`;
   map.innerHTML=h;
@@ -633,6 +654,12 @@ $$("[data-dlg]").forEach(b=>b.addEventListener("click",()=>{const d=$("#"+b.data
 
 /* Bewegung nur ohne reduzierte Bewegung */
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){const a=$("#dig");if(a)a.remove()}
+
+/* Preisanzeige Privat/Gewerbe */
+const syncVat=()=>$$(".vat button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.v==="netto")===netto)));
+function setVat(n){netto=n;try{localStorage.setItem("rebami-preise",n?"netto":"brutto")}catch(e){}syncVat();setMin();renderGrid();renderZones();drawMap();update()}
+$$(".vat").forEach(v=>v.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setVat(b.dataset.v==="netto")}));
+syncVat();
 
 /* Start */
 renderGrid();
