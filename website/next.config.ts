@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Kundenvorschau rebami: statische Seite aus public/rebami/index.html unter /rebami ausliefern
+  rewrites() {
+    return [{ source: "/rebami", destination: "/rebami/index.html" }];
+  },
 };
 
 export default nextConfig;
