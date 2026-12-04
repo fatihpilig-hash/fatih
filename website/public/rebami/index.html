@@ -430,7 +430,6 @@ dialog h2{font-size:28px;margin-bottom:16px}dialog p{margin-bottom:12px;color:va
       <a class="btn btn-line" id="wa" href="#">WhatsApp</a>
       <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Alte+Turmstra%C3%9Fe+11%2C+52457+Aldenhoven">Route planen</a>
     </div>
-    <p class="note">Telefon, WhatsApp und E-Mail sind Platzhalter und werden vor dem Livegang ersetzt.</p>
   </div>
 </section>
 </main>
@@ -443,8 +442,8 @@ dialog h2{font-size:28px;margin-bottom:16px}dialog p{margin-bottom:12px;color:va
   </div>
 </footer>
 
-<dialog id="dlg-imp"><h2>Impressum</h2><p>Angaben gemäß § 5 DDG</p><p>rebami<br>Alte Turmstraße 11<br>52457 Aldenhoven</p><p>Inhaber, Rechtsform, Telefon, E-Mail und USt-IdNr. werden vor dem Livegang ergänzt.</p><form method="dialog"><button class="btn btn-ink">Schließen</button></form></dialog>
-<dialog id="dlg-ds"><h2>Datenschutz</h2><p>Wenn Sie eine Reservierung senden, verarbeiten wir Name, Firma, Telefon, E-Mail, Lieferadresse und Ihre Nachricht, um die Reservierung zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO). Diese Seite lädt keine Schriften oder Karten von fremden Servern.</p><p>Die vollständige Datenschutzerklärung wird vor dem Livegang ergänzt.</p><form method="dialog"><button class="btn btn-ink">Schließen</button></form></dialog>
+<dialog id="dlg-imp"><h2>Impressum</h2><p>Angaben gemäß § 5 DDG</p><p>Rebami<br>Inhaber: Samet Koc<br>Alte Turmstraße 11<br>52457 Aldenhoven</p><p>Telefon: <span data-f="phone"></span><br>E-Mail: <span data-f="email"></span></p><p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: DE335992292</p><form method="dialog"><button class="btn btn-ink">Schließen</button></form></dialog>
+<dialog id="dlg-ds"><h2>Datenschutz</h2><p>Verantwortlich: Rebami, Inhaber Samet Koc, Alte Turmstraße 11, 52457 Aldenhoven, <span data-f="email"></span></p><p>Wenn Sie eine Reservierung senden, verarbeiten wir Name, Firma, Telefon, E-Mail, Lieferadresse und Ihre Nachricht, um die Reservierung zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO). Diese Seite lädt keine Schriften oder Karten von fremden Servern.</p><p>Die vollständige Datenschutzerklärung wird vor dem Livegang ergänzt.</p><form method="dialog"><button class="btn btn-ink">Schließen</button></form></dialog>
 
 <script>
 {
@@ -454,7 +453,7 @@ dialog h2{font-size:28px;margin-bottom:16px}dialog p{margin-bottom:12px;color:va
      {"minibagger":[["2026-12-03","2026-12-05"]], "platte90":[...]}
    Leer = Vorschau mit Beispielbelegung. */
 const CONFIG={bookingWebhook:"",availabilityUrl:""};
-const FIRMA={phone:"02464 000 000",phoneIntl:"+492464000000",whatsapp:"492464000000",email:"info@rebami.de"};
+const FIRMA={phone:"0177 930675",phoneIntl:"+49177930675",whatsapp:"49177930675",email:"info@rebami.de"};
 const GERAETE=[
  {id:"bohrhammer",n:"Bohrhammer SDS-plus",c:"Bohren & Stemmen",p:19,i:"drill",s:[["Bohren bis","Ø 28 mm"],["Gewicht","3,5 kg"]]},
  {id:"kombihammer",n:"Bohr- und Meißelhammer SDS-max",c:"Bohren & Stemmen",p:29,i:"drill",s:[["Bohren bis","Ø 40 mm"],["Gewicht","7 kg"]]},
@@ -502,8 +501,8 @@ const zone=d=>ZONEN.find(z=>d<=z.max);
 /* Firmendaten */
 $$("[data-tel]").forEach(a=>a.href="tel:"+FIRMA.phoneIntl);
 $("#wa").href="https://wa.me/"+FIRMA.whatsapp;
-$("[data-f=phone]").textContent=FIRMA.phone;
-$("[data-f=email]").textContent=FIRMA.email;
+$$("[data-f=phone]").forEach(e=>e.textContent=FIRMA.phone);
+$$("[data-f=email]").forEach(e=>e.textContent=FIRMA.email);
 $("#year").textContent=today.getFullYear();
 const setMin=()=>{$("[data-minprice]").textContent=show(Math.min(...GERAETE.map(g=>g.p)))+(netto?" netto":"")};setMin();
 const opts=GERAETE.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("");
