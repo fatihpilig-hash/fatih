@@ -67,6 +67,7 @@ textarea{min-height:88px;resize:vertical}
 /* Mietpark */
 .tools{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:24px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:2px max(5vw,16px) 6px}.chip{flex:none}}
 .chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .search{flex:1 1 260px;max-width:340px}
@@ -302,7 +303,7 @@ dialog h2{font-size:28px;margin-bottom:16px}dialog p{margin-bottom:12px;color:va
   <div class="wrap">
     <div class="intro">
       <h2>Mietpark</h2>
-      <p>Geräte für Bohren und Stemmen, Verdichten, Erdbau, Sägen und Transport. Preise pro Miettag. Ab 3 Miettagen 10 % und ab 7 Miettagen 20 % günstiger.</p>
+      <p>Geräte für Rohbau, Ausbau, Garten und Renovierung.</p>
     </div>
     <div class="tools">
       <div class="chips" id="chips" role="group" aria-label="Kategorie filtern"></div>
@@ -458,11 +459,11 @@ const GERAETE=[
  {id:"kombihammer",n:"Bohr- und Meißelhammer SDS-max",c:"Bohren & Stemmen",p:29,i:"drill",s:[["Bohren bis","Ø 40 mm"],["Gewicht","7 kg"]]},
  {id:"abbruch",n:"Abbruchhammer 30 kg",c:"Bohren & Stemmen",p:45,i:"breaker",s:[["Einsatz","Beton, Estrich"],["Anschluss","230 V"]]},
  {id:"kernbohr",n:"Kernbohrgerät mit Ständer",c:"Bohren & Stemmen",p:49,i:"core",s:[["Bohrkrone bis","Ø 250 mm"],["Leistung","2,6 kW"]]},
- {id:"platte90",n:"Rüttelplatte 90 kg",c:"Verdichten",p:35,i:"plate",s:[["Plattenbreite","50 cm"],["Antrieb","Benzin"]]},
- {id:"platte160",n:"Rüttelplatte reversierbar 160 kg",c:"Verdichten",p:49,i:"plate",s:[["Plattenbreite","45 cm"],["Antrieb","Benzin"]]},
- {id:"stampfer",n:"Vibrationsstampfer 68 kg",c:"Verdichten",p:42,i:"rammer",s:[["Stampffuß","28 cm"],["Antrieb","Benzin"]]},
- {id:"minibagger",n:"Minibagger 1,8 t",c:"Erdbau",p:119,i:"excavator",s:[["Grabtiefe","2,3 m"],["Löffel","30 und 60 cm"]]},
- {id:"dumper",n:"Raupendumper 500 kg",c:"Erdbau",p:79,i:"dumper",s:[["Nutzlast","500 kg"],["Breite","78 cm"]]},
+ {id:"platte90",n:"Rüttelplatte 90 kg",c:"Erdarbeiten",p:35,i:"plate",s:[["Plattenbreite","50 cm"],["Antrieb","Benzin"]]},
+ {id:"platte160",n:"Rüttelplatte reversierbar 160 kg",c:"Erdarbeiten",p:49,i:"plate",s:[["Plattenbreite","45 cm"],["Antrieb","Benzin"]]},
+ {id:"stampfer",n:"Vibrationsstampfer 68 kg",c:"Erdarbeiten",p:42,i:"rammer",s:[["Stampffuß","28 cm"],["Antrieb","Benzin"]]},
+ {id:"minibagger",n:"Minibagger 1,8 t",c:"Erdarbeiten",p:119,i:"excavator",s:[["Grabtiefe","2,3 m"],["Löffel","30 und 60 cm"]]},
+ {id:"dumper",n:"Raupendumper 500 kg",c:"Erdarbeiten",p:79,i:"dumper",s:[["Nutzlast","500 kg"],["Breite","78 cm"]]},
  {id:"trenn",n:"Trennschleifer Benzin",c:"Sägen & Trennen",p:32,i:"cutter",s:[["Scheibe","Ø 350 mm"],["Schnitttiefe","12 cm"]]},
  {id:"steinsaege",n:"Steintrennmaschine",c:"Sägen & Trennen",p:39,i:"table",s:[["Schnittlänge","70 cm"],["Kühlung","Wasser"]]},
  {id:"mischer",n:"Betonmischer 160 l",c:"Beton & Ausbau",p:22,i:"mixer",s:[["Trommel","160 l"],["Anschluss","230 V"]]},
@@ -515,7 +516,8 @@ function demoBelegt(){GERAETE.forEach((g,i)=>{let seed=(i+3)*7919;const rnd=()=>
 const isBusy=(id,d)=>{const s=iso(d);return(BELEGT[id]||[]).some(([a,b])=>s>=a&&s<=b)};
 
 /* Mietpark */
-const KATS=["Alle",...new Set(GERAETE.map(g=>g.c))];
+/* Kategorien in dieser Reihenfolge; leere Kategorien zeigen einen Hinweis, bis Geräte eingetragen sind */
+const KATS=["Alle","Bohren & Stemmen","Erdarbeiten","Sägen & Trennen","Beton & Ausbau","Transport","Reinigung","Gartenarbeiten","Maler- & Tapezierarbeiten"];
 let kat="Alle";
 $("#chips").innerHTML=KATS.map(k=>`<button type="button" class="chip" aria-pressed="${k===kat}" data-k="${esc(k)}">${esc(k)}</button>`).join("");
 function renderGrid(){
@@ -523,6 +525,7 @@ function renderGrid(){
   const list=GERAETE.filter(g=>(kat==="Alle"||g.c===kat)&&(!q||(g.n+" "+g.c).toLowerCase().includes(q)));
   $("#grid").innerHTML=list.map(g=>`<article class="plate"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${g.i}"/></svg><p class="cat">${esc(g.c)}</p><h3>${esc(g.n)}</h3><dl class="spec">${[...g.s,["ab 3 Miettagen",show(satz(g.p,3))+" pro Tag"],["ab 7 Miettagen",show(satz(g.p,7))+" pro Tag"]].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl><div class="pfoot"><div class="price"><b>${show(g.p)}</b><span>pro Tag, ${mwst()}</span></div><button type="button" class="btn btn-ink" data-book="${g.id}">Verfügbarkeit prüfen</button></div></article>`).join("");
   $("#empty").hidden=list.length>0;
+  if(!list.length)$("#empty").textContent=!q&&kat!=="Alle"?`Für ${kat} stellen wir die Geräte gerade ein. Fragen Sie uns gern direkt, was verfügbar ist.`:"Kein passendes Gerät gefunden. Fragen Sie uns einfach, wir sagen Ihnen, was möglich ist.";
 }
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;kat=b.dataset.k;$$(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));renderGrid()});
 $("#search").addEventListener("input",renderGrid);
