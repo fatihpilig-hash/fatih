@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>rebami Baumaschinenvermietung</title>
-<meta name="description" content="Baumaschinen mieten in Aldenhoven: Bohrhammer, Rüttelplatte, Minibagger und mehr. Freie Tage online sehen, direkt reservieren, auf Wunsch Lieferung zur Baustelle.">
+<meta name="description" content="Baumaschinen mieten in Aldenhoven: Bohrhammer, Rüttelplatte, Hochdruckreiniger, Gartengeräte und mehr. Freie Tage online sehen, direkt reservieren, auf Wunsch Lieferung zur Baustelle.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22 width=%22512%22 height=%22512%22 role=%22img%22 aria-label=%22rebami%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%2296%22 fill=%22#12284A%22/%3E%3Cpath fill=%22#F7B500%22 stroke=%22#F7B500%22 stroke-width=%2224%22 stroke-linejoin=%22round%22 d=%22M256 72 L440 256 L256 440 L72 256 Z%22/%3E%3Cpath fill=%22#12284A%22 d=%22M211.962 328.166V195.10999999999999H255.30599999999998L258.834 216.026H260.84999999999997Q264.882 207.70999999999998 270.804 202.418Q276.726 197.126 284.034 194.48000000000002Q291.342 191.834 298.902 191.834Q304.19399999999996 191.834 308.604 192.716Q313.014 193.59799999999998 316.038 194.858V236.942H295.12199999999996Q287.31 236.942 281.514 239.21Q275.71799999999996 241.478 272.18999999999994 245.636Q268.662 249.79399999999998 266.898 255.58999999999997Q265.134 261.38599999999997 265.134 268.694V328.166Z%22/%3E%3C/svg%3E">
 <style>
 /*
@@ -87,8 +87,12 @@ background:radial-gradient(circle at 14px 14px,var(--rivet) 3.5px,transparent 4p
 .pfoot{margin-top:auto;display:grid;gap:14px;padding-top:12px;border-top:1px solid var(--line)}
 .price{display:flex;flex-direction:column}
 .price b{font-size:28px;font-stretch:110%;white-space:nowrap;line-height:1.15}.price span{color:var(--muted);font-size:14px}
-@media(max-width:600px){.plate{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 14px;padding:22px 20px 20px}.ico{width:52px;height:52px;grid-row:span 2;align-self:center}.spec,.pfoot{grid-column:1/-1}.spec{margin-top:8px}.pfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}.price{flex-direction:column;gap:0}.price b{font-size:24px;line-height:1.15}.price span{font-size:14px}.pfoot .btn{padding:10px 14px}}
+@media(max-width:600px){.plate{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 14px;padding:22px 20px 20px}.ico{width:52px;height:52px;grid-row:span 2;align-self:center}.spec,.pfoot,.desc{grid-column:1/-1}.spec{margin-top:8px}.pfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}.price{flex-direction:column;gap:0}.price b{font-size:24px;line-height:1.15}.price span{font-size:14px}.pfoot .btn{padding:10px 14px}}
 .note{font-size:14px;color:var(--muted);margin-top:20px}
+.desc{font-size:15px;color:var(--muted);margin-top:-2px}
+.price .ask{font-size:19px;font-stretch:100%;white-space:normal}
+.more{margin-top:28px;text-align:center}
+.vat[hidden]{display:none}
 .empty{padding:28px;border:2px dashed var(--line);border-radius:8px;font-weight:600}
 /* Buchung */
 .book{background:var(--band);color:#fff}
@@ -203,6 +207,37 @@ dialog h2{font-size:28px;margin-bottom:16px}dialog p{margin-bottom:12px;color:va
 <symbol id="i-mixer" viewBox="0 0 64 64"><path d="M14 58L32 38L50 58" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><g transform="rotate(-28 32 26)"><path d="M14 16h30a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8H14l-6-12z" fill="#F7B500"/><path d="M24 16v24M34 16v24" stroke="currentColor" stroke-width="2.5" opacity=".45"/></g><circle cx="52" cy="56" r="5" fill="currentColor"/></symbol>
 <symbol id="i-dryer" viewBox="0 0 64 64"><path d="M20 12V5h24v7" fill="none" stroke="currentColor" stroke-width="4"/><rect x="12" y="12" width="40" height="40" rx="6" fill="#F7B500"/><rect x="18" y="20" width="28" height="18" rx="2" fill="currentColor"/><path d="M18 25h28M18 31h28" stroke="#F7B500" stroke-width="2"/><circle cx="20" cy="56" r="5" fill="currentColor"/><circle cx="44" cy="56" r="5" fill="currentColor"/></symbol>
 <symbol id="i-trailer" viewBox="0 0 64 64"><rect x="2" y="20" width="46" height="18" rx="2" fill="#F7B500"/><path d="M2 29h46" stroke="currentColor" stroke-width="2" opacity=".45"/><rect x="2" y="38" width="48" height="5" fill="currentColor"/><path d="M48 41h14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="47" r="9" fill="currentColor"/><circle cx="24" cy="47" r="3.5" fill="#F7B500"/></symbol>
+
+<symbol id="i-vac" viewBox="0 0 64 64"><rect x="6" y="22" width="32" height="28" rx="8" fill="#F7B500"/><rect x="12" y="16" width="20" height="8" rx="3" fill="currentColor"/><circle cx="12" cy="54" r="4" fill="currentColor"/><circle cx="32" cy="54" r="4" fill="currentColor"/><path d="M38 30c10 0 14 4 14 14v10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="44" y="52" width="16" height="6" rx="2" fill="currentColor"/></symbol>
+<symbol id="i-shears" viewBox="0 0 64 64"><path d="M8 58L30 32M22 60L36 36" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M28 34L46 10l6 4-14 24zM34 38L56 22l3 6-20 14z" fill="#F7B500"/><circle cx="33" cy="35" r="4" fill="currentColor"/></symbol>
+<symbol id="i-auger" viewBox="0 0 64 64"><path d="M6 14h52" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="20" y="8" width="24" height="18" rx="4" fill="#F7B500"/><rect x="30" y="26" width="4" height="30" fill="currentColor"/><path d="M23 32l18 4M23 40l18 4M23 48l18 4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M30 56h4l-2 6z" fill="currentColor"/></symbol>
+<symbol id="i-hammer" viewBox="0 0 64 64"><path d="M14 58L40 20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M30 6l26 16-8 12-26-16z" fill="#F7B500"/></symbol>
+<symbol id="i-saw" viewBox="0 0 64 64"><circle cx="28" cy="40" r="17" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.5 2.5"/><circle cx="28" cy="40" r="4" fill="currentColor"/><path d="M9 40a19 19 0 0 1 38 0z" fill="#F7B500"/><path d="M38 22c4-10 18-8 18 2v8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="2" y="40" width="58" height="4" rx="2" fill="currentColor"/></symbol>
+<symbol id="i-poker" viewBox="0 0 64 64"><rect x="4" y="10" width="22" height="18" rx="4" fill="#F7B500"/><rect x="8" y="14" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M26 20c16 0 10 26 26 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="48" y="40" width="14" height="10" rx="5" fill="currentColor"/></symbol>
+<symbol id="i-paddle" viewBox="0 0 64 64"><rect x="16" y="6" width="32" height="16" rx="5" fill="#F7B500"/><path d="M8 12h8M48 12h8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="30" y="22" width="4" height="24" fill="currentColor"/><path d="M22 46h20l-3 12H25z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></symbol>
+<symbol id="i-scrubber" viewBox="0 0 64 64"><path d="M34 8v26" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M24 8h20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="18" y="28" width="30" height="16" rx="4" fill="#F7B500"/><rect x="10" y="44" width="46" height="9" rx="4.5" fill="currentColor"/></symbol>
+<symbol id="i-sander" viewBox="0 0 64 64"><path d="M12 24h30a10 10 0 0 1 10 10v6H12z" fill="#F7B500"/><rect x="6" y="40" width="50" height="8" rx="2" fill="currentColor"/><path d="M20 24c0-12 18-12 18 0" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+<symbol id="i-pole" viewBox="0 0 64 64"><path d="M10 58L42 22" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="46" cy="18" r="13" fill="#F7B500"/><circle cx="46" cy="18" r="4" fill="currentColor"/></symbol>
+<symbol id="i-lift" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="7" rx="2" fill="#F7B500"/><rect x="30" y="13" width="5" height="35" fill="currentColor"/><path d="M32 48L12 58M32 48L52 58M32 48v10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M35 30h9" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="i-laser" viewBox="0 0 64 64"><path d="M20 28V4M32 40H62" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3"/><rect x="8" y="28" width="24" height="24" rx="5" fill="#F7B500"/><circle cx="20" cy="40" r="5" fill="currentColor"/><rect x="12" y="52" width="16" height="8" fill="currentColor"/></symbol>
+<symbol id="i-suction" viewBox="0 0 64 64"><path d="M18 26c0-12 28-12 28 0" fill="none" stroke="currentColor" stroke-width="5"/><rect x="14" y="24" width="36" height="8" rx="3" fill="currentColor"/><path d="M6 44a11 11 0 0 1 22 0zM36 44a11 11 0 0 1 22 0z" fill="#F7B500"/><path d="M17 32v2M47 32v2" stroke="currentColor" stroke-width="4"/><rect x="4" y="46" width="56" height="5" rx="2" fill="currentColor" opacity=".35"/></symbol>
+<symbol id="i-scaffold" viewBox="0 0 64 64"><rect x="10" y="6" width="44" height="6" rx="2" fill="#F7B500"/><path d="M14 12v40M50 12v40M14 24h36M14 38h36M14 24l36 14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="14" cy="57" r="4.5" fill="currentColor"/><circle cx="50" cy="57" r="4.5" fill="currentColor"/></symbol>
+<symbol id="i-dolly" viewBox="0 0 64 64"><path d="M14 6h8v46h24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="20" width="22" height="30" rx="2" fill="#F7B500"/><circle cx="22" cy="57" r="5" fill="currentColor"/><circle cx="34" cy="58" r="4" fill="currentColor"/><circle cx="44" cy="58" r="4" fill="currentColor"/></symbol>
+<symbol id="i-barrow" viewBox="0 0 64 64"><path d="M4 22h38l-8 18H12z" fill="#F7B500"/><path d="M18 40l-4 6M32 40l26-14M32 40v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="12" cy="52" r="7" fill="currentColor"/><circle cx="12" cy="52" r="2.5" fill="#F7B500"/></symbol>
+<symbol id="i-washer" viewBox="0 0 64 64"><rect x="6" y="16" width="26" height="34" rx="5" fill="#F7B500"/><rect x="11" y="22" width="12" height="8" rx="2" fill="currentColor"/><circle cx="12" cy="54" r="5" fill="currentColor"/><path d="M32 32c8 0 8 12 16 12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M42 44l14-16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M58 22l4-4M60 28l4-1M54 20l1-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-pump" viewBox="0 0 64 64"><rect x="16" y="14" width="22" height="32" rx="6" fill="#F7B500"/><rect x="20" y="8" width="14" height="7" rx="2" fill="currentColor"/><path d="M38 22h8c6 0 9 4 9 10v6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M4 54c6-4 10 4 16 0s10 4 16 0 10 4 16 0 8 3 10 1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-blower" viewBox="0 0 64 64"><rect x="4" y="18" width="24" height="24" rx="7" fill="#F7B500"/><path d="M28 30l24 10" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M10 18c0-8 12-8 12 0" fill="none" stroke="currentColor" stroke-width="4"/><path d="M54 50c4-2 6 2 4 4M46 56c3-3 7 0 5 3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="i-trimmer" viewBox="0 0 64 64"><path d="M52 6L20 52" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="42" y="4" width="18" height="12" rx="4" fill="#F7B500"/><path d="M30 26h14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M8 54a12 6 0 0 0 24 0z" fill="#F7B500"/><path d="M6 58h28" stroke="currentColor" stroke-width="2" opacity=".5"/></symbol>
+<symbol id="i-chainsaw" viewBox="0 0 64 64"><path d="M30 28h24a6 6 0 0 1 0 12H30z" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="4" y="22" width="28" height="22" rx="6" fill="#F7B500"/><path d="M8 22c0-10 18-10 18 0" fill="none" stroke="currentColor" stroke-width="4"/><rect x="10" y="30" width="10" height="6" rx="1.5" fill="currentColor"/></symbol>
+<symbol id="i-hedge" viewBox="0 0 64 64"><rect x="2" y="24" width="22" height="16" rx="5" fill="#F7B500"/><path d="M6 24c0-8 12-8 12 0" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="24" y="29" width="36" height="6" fill="currentColor"/><path d="M28 29v-5M34 29v-5M40 29v-5M46 29v-5M52 29v-5M58 29v-5M28 35v5M34 35v5M40 35v5M46 35v5M52 35v5M58 35v5" stroke="currentColor" stroke-width="2.5"/></symbol>
+<symbol id="i-tiller" viewBox="0 0 64 64"><path d="M38 22L56 6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M52 4l8 6" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="16" y="16" width="26" height="18" rx="4" fill="#F7B500"/><path d="M29 34v6" stroke="currentColor" stroke-width="4"/><circle cx="20" cy="49" r="9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="5 3"/><circle cx="40" cy="49" r="9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="5 3"/></symbol>
+<symbol id="i-mower" viewBox="0 0 64 64"><path d="M40 32L54 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M48 6h12" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M8 32h34l4 14H4z" fill="#F7B500"/><rect x="14" y="26" width="16" height="7" rx="2" fill="currentColor"/><circle cx="12" cy="50" r="6" fill="currentColor"/><circle cx="38" cy="50" r="6" fill="currentColor"/></symbol>
+<symbol id="i-lawnroller" viewBox="0 0 64 64"><path d="M34 36L54 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M48 6h12" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="6" y="30" width="34" height="24" rx="12" fill="#F7B500"/><circle cx="23" cy="42" r="4" fill="currentColor"/></symbol>
+<symbol id="i-helmet" viewBox="0 0 64 64"><path d="M10 42a22 22 0 0 1 44 0z" fill="#F7B500"/><rect x="4" y="42" width="56" height="7" rx="3.5" fill="currentColor"/><path d="M32 20v22" stroke="currentColor" stroke-width="3" opacity=".45"/></symbol>
+<symbol id="i-pants" viewBox="0 0 64 64"><path d="M16 10h32l4 48H38l-6-30-6 30H12z" fill="#F7B500"/><rect x="16" y="8" width="32" height="7" rx="1.5" fill="currentColor"/><path d="M15 34h12M37 34h12" stroke="currentColor" stroke-width="2.5" opacity=".5"/></symbol>
+<symbol id="i-tacker" viewBox="0 0 64 64"><path d="M8 24h38a8 8 0 0 1 8 8v4H8z" fill="#F7B500"/><rect x="8" y="36" width="46" height="8" rx="2" fill="currentColor"/><path d="M20 24c0-12 20-12 20 0" fill="none" stroke="currentColor" stroke-width="4"/><path d="M10 50h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-roller" viewBox="0 0 64 64"><rect x="8" y="8" width="38" height="16" rx="6" fill="#F7B500"/><path d="M12 24v4M18 24v4M24 24v4M30 24v4M36 24v4M42 24v4" stroke="currentColor" stroke-width="2"/><path d="M46 16h8v14H32v8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><rect x="29" y="38" width="6" height="20" rx="2" fill="currentColor"/></symbol>
+<symbol id="i-desk" viewBox="0 0 64 64"><rect x="4" y="20" width="56" height="7" rx="2" fill="#F7B500"/><path d="M12 27l-6 30M52 27l6 30M12 27l40 30M52 27L12 57" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
 </defs></svg>
 
 <header class="top">
@@ -219,7 +254,7 @@ dialog h2{font-size:28px;margin-bottom:16px}dialog p{margin-bottom:12px;color:va
     <div>
       <h1>Das richtige Gerät für Ihre Baustelle</h1>
       <p class="lead">Vom Bohrhammer über den Minibagger bis zur Reinigungsmaschine: Sehen Sie online, wann ein Gerät frei ist, und reservieren Sie es direkt. Abholung vor Ort oder Lieferung auf die Baustelle.</p>
-      <ul class="facts"><li>Tagesmiete ab <span data-minprice></span></li><li>Lieferung zur Baustelle</li><li>Mo–Fr 8–18 Uhr</li></ul>
+      <ul class="facts"><li id="fact1">Mietgeräte für Bau, Ausbau und Garten</li><li>Lieferung zur Baustelle</li><li>Mo–Fr 8–18 Uhr</li></ul>
     </div>
     <form class="quick" id="quick">
       <h2>Ist das Gerät frei?</h2>
@@ -312,6 +347,7 @@ dialog h2{font-size:28px;margin-bottom:16px}dialog p{margin-bottom:12px;color:va
       </div>
     </div>
     <div class="grid" id="grid"></div>
+    <div class="more" id="more" hidden><button type="button" class="btn btn-line" id="more-btn">Alle Geräte anzeigen</button></div>
     <p class="empty" id="empty" hidden>Kein passendes Gerät gefunden. Fragen Sie uns einfach, wir sagen Ihnen, was möglich ist.</p>
     <p class="note">Zzgl. Kaution je nach Gerät. Verschleißteile wie Bohrkronen und Trennscheiben werden nach Verbrauch berechnet.</p>
   </div>
@@ -409,7 +445,7 @@ dialog h2{font-size:28px;margin-bottom:16px}dialog p{margin-bottom:12px;color:va
     <div class="intro"><h2>Häufige Fragen</h2></div>
     <details><summary>Was brauche ich bei der Abholung?</summary><p>Einen gültigen Personalausweis oder Reisepass. Je nach Gerät hinterlegen Sie eine Kaution, die Höhe nennen wir Ihnen mit der Bestätigung.</p></details>
     <details><summary>Wie wird abgerechnet?</summary><p>Pro angefangenem Miettag. Ab 3 Miettagen wird der Tagespreis um 10 % günstiger, ab 7 Miettagen um 20 %. Für Mieten über mehrere Wochen machen wir Ihnen gern ein eigenes Angebot.</p></details>
-    <details><summary>Reicht mein Führerschein für den Anhänger?</summary><p>Das hängt vom Gesamtgewicht aus Zugfahrzeug und Anhänger ab. Mit Klasse B ist bei 3,5 t Zuggesamtgewicht Schluss, darüber brauchen Sie B96 oder BE. Wir prüfen das bei der Reservierung mit Ihnen.</p></details>
+    <details><summary>Reicht mein Führerschein für den Anhänger?</summary><p>Unser Einachsanhänger hat bis 750 kg zulässige Gesamtmasse. Dafür reicht der Führerschein der Klasse B.</p></details>
     <details><summary>Ist der Kraftstoff im Preis enthalten?</summary><p>Benzin- und Dieselgeräte bekommen Sie vollgetankt. Bitte geben Sie sie vollgetankt zurück, sonst berechnen wir den Kraftstoff nach Verbrauch.</p></details>
     <details><summary>Was mache ich bei einer Störung auf der Baustelle?</summary><p>Rufen Sie uns direkt an. Wir klären das Problem mit Ihnen und finden eine Lösung, damit Ihre Arbeit weitergeht.</p></details>
   </div></div>
@@ -453,21 +489,68 @@ dialog h2{font-size:28px;margin-bottom:16px}dialog p{margin-bottom:12px;color:va
    Leer = Vorschau mit Beispielbelegung. */
 const CONFIG={bookingWebhook:"",availabilityUrl:""};
 const FIRMA={phone:"0177 7930675",phoneIntl:"+491777930675",whatsapp:"491777930675",email:"info@rebami.de"};
+/* Geräte laut Mietgeräteübersicht. p = Tagespreis brutto in Euro, null = "Preis auf Anfrage".
+   c = Kategorien (ein Gerät kann in mehreren stehen), s = optionale Eckdaten [["Gewicht","90 kg"], ...] */
 const GERAETE=[
- {id:"bohrhammer",n:"Bohrhammer SDS-plus",c:"Bohren & Stemmen",p:19,i:"drill",s:[["Bohren bis","Ø 28 mm"],["Gewicht","3,5 kg"]]},
- {id:"kombihammer",n:"Bohr- und Meißelhammer SDS-max",c:"Bohren & Stemmen",p:29,i:"drill",s:[["Bohren bis","Ø 40 mm"],["Gewicht","7 kg"]]},
- {id:"abbruch",n:"Abbruchhammer 30 kg",c:"Bohren & Stemmen",p:45,i:"breaker",s:[["Einsatz","Beton, Estrich"],["Anschluss","230 V"]]},
- {id:"kernbohr",n:"Kernbohrgerät mit Ständer",c:"Bohren & Stemmen",p:49,i:"core",s:[["Bohrkrone bis","Ø 250 mm"],["Leistung","2,6 kW"]]},
- {id:"platte90",n:"Rüttelplatte 90 kg",c:"Erdarbeiten",p:35,i:"plate",s:[["Plattenbreite","50 cm"],["Antrieb","Benzin"]]},
- {id:"platte160",n:"Rüttelplatte reversierbar 160 kg",c:"Erdarbeiten",p:49,i:"plate",s:[["Plattenbreite","45 cm"],["Antrieb","Benzin"]]},
- {id:"stampfer",n:"Vibrationsstampfer 68 kg",c:"Erdarbeiten",p:42,i:"rammer",s:[["Stampffuß","28 cm"],["Antrieb","Benzin"]]},
- {id:"minibagger",n:"Minibagger 1,8 t",c:"Erdarbeiten",p:119,i:"excavator",s:[["Grabtiefe","2,3 m"],["Löffel","30 und 60 cm"]]},
- {id:"dumper",n:"Raupendumper 500 kg",c:"Erdarbeiten",p:79,i:"dumper",s:[["Nutzlast","500 kg"],["Breite","78 cm"]]},
- {id:"trenn",n:"Trennschleifer Benzin",c:"Sägen & Trennen",p:32,i:"cutter",s:[["Scheibe","Ø 350 mm"],["Schnitttiefe","12 cm"]]},
- {id:"steinsaege",n:"Steintrennmaschine",c:"Sägen & Trennen",p:39,i:"table",s:[["Schnittlänge","70 cm"],["Kühlung","Wasser"]]},
- {id:"mischer",n:"Betonmischer 160 l",c:"Beton & Ausbau",p:22,i:"mixer",s:[["Trommel","160 l"],["Anschluss","230 V"]]},
- {id:"trockner",n:"Bautrockner",c:"Beton & Ausbau",p:22,i:"dryer",s:[["Entfeuchtung","bis 50 l/Tag"],["Raum bis","125 m²"]]},
- {id:"anhaenger",n:"Kippanhänger 2,7 t",c:"Transport",p:39,i:"trailer",s:[["Ladefläche","2,6 × 1,5 m"],["Gesamtgewicht","2.700 kg"]]}
+ {id:"bohrhammer-klein",n:"Bohrhammer, klein",c:["Bohren & Stemmen"],i:"drill",p:null,d:"Für Bohr- und Befestigungsarbeiten."},
+ {id:"bohrmaschine",n:"Bohr- und Schraubmaschine",c:["Bohren & Stemmen"],i:"drill",p:null,d:"Für Bohr- und Schraubarbeiten."},
+ {id:"bohrhammer-gross",n:"Bohrhammer, groß",c:["Bohren & Stemmen"],i:"drill",p:null,d:"Die leistungsstärkere Ausführung."},
+ {id:"stemmhammer",n:"Stemmhammer, ca. 16 kg",c:["Bohren & Stemmen"],i:"breaker",p:null,d:"Für Stemmarbeiten. Spitz- und Flachmeißel als Zubehör."},
+ {id:"kernbohrgeraet",n:"Kernbohrgerät",c:["Bohren & Stemmen"],i:"core",p:null,d:"Mit Bohrkronen in unterschiedlichen Durchmessern."},
+ {id:"industriesauger",n:"Industriestaubsauger",c:["Bohren & Stemmen"],i:"vac",p:null,d:"Saugt den Staub beim Bohren, Kernbohren und Stemmen ab."},
+ {id:"winkelschleifer-klein",n:"Winkelschleifer, klein",c:["Bohren & Stemmen"],i:"cutter",p:null,d:"Für Trenn- und Schleifarbeiten."},
+ {id:"winkelschleifer-gross",n:"Winkelschleifer, groß",c:["Bohren & Stemmen"],i:"cutter",p:null,d:"Für Trenn- und Schleifarbeiten."},
+ {id:"bolzenschneider",n:"Bolzenschneider",c:["Bohren & Stemmen"],i:"shears",p:null,d:"Zum Trennen geeigneter Metallteile."},
+ {id:"ruettelplatte",n:"Rüttelplatte",c:["Erdarbeiten"],i:"plate",p:null,d:"Zum Verdichten von Boden, in verschiedenen Gewichtsklassen."},
+ {id:"ruettelstampfer",n:"Rüttelstampfer",c:["Erdarbeiten"],i:"rammer",p:null,d:"Für die Bodenverdichtung."},
+ {id:"stampffuss",n:"Mobiler Stampffuß",c:["Erdarbeiten"],i:"rammer",p:null,d:"Für Verdichtungsarbeiten."},
+ {id:"erdbohrmaschine",n:"Erdbohrmaschine",c:["Erdarbeiten", "Gartenarbeiten"],i:"auger",p:null,d:"Mit unterschiedlichen Aufsätzen, auch für Gartenarbeiten."},
+ {id:"vorschlaghammer",n:"Vorschlaghammer, 5 kg",c:["Erdarbeiten"],i:"hammer",p:null,d:"Für Abbruch- und Erdarbeiten."},
+ {id:"fliesenschneider",n:"Fliesenschneidemaschine",c:["Sägen & Trennen"],i:"table",p:null,d:"Für den Zuschnitt von Fliesen."},
+ {id:"trennschleifer",n:"Trennschleifer",c:["Sägen & Trennen"],i:"cutter",p:null,d:"Für größere Steine und andere geeignete Materialien."},
+ {id:"tischkreissaege",n:"Holz-Tischkreissäge",c:["Sägen & Trennen"],i:"table",p:null,d:"Für gerade Zuschnitte von Holz."},
+ {id:"handkreissaege",n:"Handkreissäge",c:["Sägen & Trennen"],i:"saw",p:null,d:"Für mobile Sägearbeiten an Holz."},
+ {id:"stichsaege",n:"Stichsäge",c:["Sägen & Trennen"],i:"saw",p:null,d:"Für Kurven- und Formschnitte."},
+ {id:"saebelsaege",n:"Säbelsäge",c:["Sägen & Trennen"],i:"saw",p:null,d:"Für Zuschnitt- und Demontagearbeiten."},
+ {id:"kappsaege",n:"Kapp- und Gehrungssäge (Teleskop)",c:["Sägen & Trennen"],i:"saw",p:null,d:"Kombigerät für Gehrungs- und Kappschnitte."},
+ {id:"betonmischer",n:"Betonmischer",c:["Beton & Ausbau"],i:"mixer",p:null,d:"Zum Mischen von Beton und Mörtel."},
+ {id:"innenruettler",n:"Innenrüttler",c:["Beton & Ausbau"],i:"poker",p:null,d:"Zum Verdichten von Frischbeton."},
+ {id:"moertelmixer",n:"Mörtelmixer",c:["Beton & Ausbau"],i:"paddle",p:null,d:"Zum Anrühren von Mörtel und ähnlichen Materialien."},
+ {id:"betonschleifer",n:"Betonschleifmaschine",c:["Beton & Ausbau"],i:"scrubber",p:null,d:"Für Schleifarbeiten an Beton."},
+ {id:"einscheibenmaschine",n:"Einscheibenmaschine",c:["Beton & Ausbau"],i:"scrubber",p:null,d:"Für Schleif-, Reinigungs- und Pflegearbeiten."},
+ {id:"elektrohobel",n:"Elektrohobel",c:["Beton & Ausbau"],i:"sander",p:null,d:"Zum Bearbeiten und Abtragen von Holz."},
+ {id:"schwingschleifer",n:"Schwingschleifer",c:["Beton & Ausbau"],i:"sander",p:null,d:"Für Schleifarbeiten."},
+ {id:"deckenschleifer",n:"Trockenbau- und Deckenschleifer",c:["Beton & Ausbau"],i:"pole",p:null,d:"Für Schleifarbeiten an Decken und Wänden."},
+ {id:"plattenlift",n:"Deckenplattenlift",c:["Beton & Ausbau"],i:"lift",p:null,d:"Zum Anheben und Positionieren von Gipskartonplatten."},
+ {id:"linienlaser",n:"Kreuzlinienlaser (Bosch)",c:["Beton & Ausbau"],i:"laser",p:null,d:"Für Ausrichtungs- und Nivellierarbeiten."},
+ {id:"entfernungsmesser",n:"Laser-Entfernungsmesser (Bosch)",c:["Beton & Ausbau"],i:"laser",p:null,d:"Zum Messen von Distanzen."},
+ {id:"waermebildkamera",n:"Wärmebildkamera (Bosch)",c:["Beton & Ausbau"],i:"laser",p:null,d:"Zum Darstellen und Prüfen von Temperaturunterschieden."},
+ {id:"fliesensaugheber",n:"Akku-Fliesensaugheber",c:["Beton & Ausbau"],i:"suction",p:null,d:"Zum Ansaugen und Positionieren von Fliesen und großformatigen Platten."},
+ {id:"rollgeruest",n:"Rollgerüst",c:["Beton & Ausbau"],i:"scaffold",p:null,d:"Für Arbeiten in der Höhe, bis ca. 3 m."},
+ {id:"bautrockner",n:"Bautrockner",c:["Beton & Ausbau"],i:"dryer",p:null,d:"Zum Entfeuchten von Räumen."},
+ {id:"anhaenger",n:"Einachsanhänger",c:["Transport"],i:"trailer",p:null,d:"Bis 750 kg zulässige Gesamtmasse."},
+ {id:"treppensteiger",n:"Treppensteiger-Sackkarre",c:["Transport"],i:"dolly",p:null,d:"Mit 6 Rädern für den Transport über Treppen."},
+ {id:"schubkarre",n:"Schubkarre",c:["Transport"],i:"barrow",p:null,d:"Für Material auf der Baustelle und im Garten."},
+ {id:"scheuersaugmaschine",n:"Scheuersaugmaschine",c:["Reinigung"],i:"scrubber",p:null,d:"Für die maschinelle Bodenreinigung."},
+ {id:"hochdruck-kalt",n:"Hochdruckreiniger, Kaltwasser",c:["Reinigung"],i:"washer",p:null,d:"Bis ca. 150 bar."},
+ {id:"hochdruck-warm",n:"Hochdruckreiniger, Warmwasser",c:["Reinigung"],i:"washer",p:null,d:"Größeres Gerät mit warmem Wasser."},
+ {id:"nasssauger",n:"Nass- und Trockensauger",c:["Reinigung"],i:"vac",p:null,d:"Für trockenen und flüssigen Schmutz."},
+ {id:"polsteraufsatz",n:"Polsterreinigungsaufsatz",c:["Reinigung"],i:"vac",p:null,d:"Aufsatz für die Polsterreinigung."},
+ {id:"tauchpumpe",n:"Tauchpumpe",c:["Reinigung"],i:"pump",p:null,d:"Zum Abpumpen von Wasser."},
+ {id:"dampfreiniger",n:"Dampfreiniger",c:["Reinigung"],i:"washer",p:null,d:"Für die Reinigung mit Dampf."},
+ {id:"teppichreiniger",n:"Teppichreiniger",c:["Reinigung"],i:"scrubber",p:null,d:"Für Teppiche und textile Bodenbeläge."},
+ {id:"laubgeblaese",n:"Laubgebläse",c:["Gartenarbeiten"],i:"blower",p:null,d:"Zum Entfernen und Zusammenblasen von Laub."},
+ {id:"motorsense",n:"Motorsense",c:["Gartenarbeiten"],i:"trimmer",p:null,d:"Für Gras und Bewuchs."},
+ {id:"kettensaege",n:"Kettensäge",c:["Gartenarbeiten"],i:"chainsaw",p:null,d:"Für geeignete Holz- und Sägearbeiten."},
+ {id:"heckenschere",n:"Heckenschere",c:["Gartenarbeiten"],i:"hedge",p:null,d:"Für Hecken- und Formschnitt."},
+ {id:"gartenfraese",n:"Gartenfräse",c:["Gartenarbeiten"],i:"tiller",p:null,d:"Zur Bodenlockerung und Beetvorbereitung."},
+ {id:"rasenmaeher",n:"Rasenmäher",c:["Gartenarbeiten"],i:"mower",p:null,d:"Für die Rasenpflege."},
+ {id:"rasenwalze",n:"Rasenwalze",c:["Gartenarbeiten"],i:"lawnroller",p:null,d:"Zum Walzen und Einebnen von Rasenflächen."},
+ {id:"schutzhelm",n:"Schutzhelm",c:["Gartenarbeiten"],i:"helmet",p:null,d:"Schutzausrüstung für Garten- und Sägearbeiten."},
+ {id:"schnittschutzhose",n:"Schnittschutzhose",c:["Gartenarbeiten"],i:"pants",p:null,d:"Schutzausrüstung für Arbeiten mit der Motorsäge."},
+ {id:"elektrotacker",n:"Elektrotacker",c:["Maler- & Tapezierarbeiten"],i:"tacker",p:null,d:"Für Befestigungs- und Tackerarbeiten."},
+ {id:"nadelroller",n:"Tapeten-Nadelroller",c:["Maler- & Tapezierarbeiten"],i:"roller",p:null,d:"Perforiert Tapeten vor dem Entfernen."},
+ {id:"tapetentisch",n:"Tapetentisch",c:["Maler- & Tapezierarbeiten"],i:"desk",p:null,d:"Arbeitsfläche zum Zuschneiden und Vorbereiten von Tapeten."}
 ];
 const ZONEN=[{max:10,preis:49},{max:20,preis:79}];
 /* Versicherung: erst eintragen, wenn rebami sie bestätigt hat, z. B. {text:"Maschinenbruchversicherung inklusive, Selbstbeteiligung 500 € je Schaden",kurz:"inklusive (SB 500 €)"} */
@@ -504,8 +587,12 @@ $("#wa").href="https://wa.me/"+FIRMA.whatsapp;
 $$("[data-f=phone]").forEach(e=>e.textContent=FIRMA.phone);
 $$("[data-f=email]").forEach(e=>e.textContent=FIRMA.email);
 $("#year").textContent=today.getFullYear();
-const setMin=()=>{$("[data-minprice]").textContent=show(Math.min(...GERAETE.map(g=>g.p)))+(netto?" netto":"")};setMin();
-const opts=GERAETE.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("");
+const setMin=()=>{$("#fact1").textContent=hasPrice?`Tagesmiete ab ${show(Math.min(...GERAETE.filter(g=>g.p!=null).map(g=>g.p)))}${netto?" netto":""}`:`${GERAETE.length} Mietgeräte`};
+/* Kategorien in dieser Reihenfolge; leere Kategorien zeigen einen Hinweis, bis Geräte eingetragen sind */
+const KATS=["Alle","Bohren & Stemmen","Erdarbeiten","Sägen & Trennen","Beton & Ausbau","Transport","Reinigung","Gartenarbeiten","Maler- & Tapezierarbeiten"];
+const hasPrice=GERAETE.some(g=>g.p!=null);
+setMin();
+const opts=KATS.slice(1).map(k=>{const gs=GERAETE.filter(g=>g.c[0]===k);return gs.length?`<optgroup label="${esc(k)}">`+gs.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("")+"</optgroup>":""}).join("");
 $("#q-device").innerHTML=opts;$("#bk-device").innerHTML=opts;
 $("#q-date").min=iso(today);$("#q-date").value=iso(addDays(today,1));
 
@@ -515,19 +602,23 @@ function demoBelegt(){GERAETE.forEach((g,i)=>{let seed=(i+3)*7919;const rnd=()=>
 const isBusy=(id,d)=>{const s=iso(d);return(BELEGT[id]||[]).some(([a,b])=>s>=a&&s<=b)};
 
 /* Mietpark */
-/* Kategorien in dieser Reihenfolge; leere Kategorien zeigen einen Hinweis, bis Geräte eingetragen sind */
-const KATS=["Alle","Bohren & Stemmen","Erdarbeiten","Sägen & Trennen","Beton & Ausbau","Transport","Reinigung","Gartenarbeiten","Maler- & Tapezierarbeiten"];
 let kat="Alle";
 $("#chips").innerHTML=KATS.map(k=>`<button type="button" class="chip" aria-pressed="${k===kat}" data-k="${esc(k)}">${esc(k)}</button>`).join("");
+const VORSCHAU=12;let alleZeigen=false;
+const specRows=g=>[...(g.s||[]),...(g.p!=null?[["ab 3 Miettagen",show(satz(g.p,3))+" pro Tag"],["ab 7 Miettagen",show(satz(g.p,7))+" pro Tag"]]:[])];
 function renderGrid(){
   const q=$("#search").value.trim().toLowerCase();
-  const list=GERAETE.filter(g=>(kat==="Alle"||g.c===kat)&&(!q||(g.n+" "+g.c).toLowerCase().includes(q)));
-  $("#grid").innerHTML=list.map(g=>`<article class="plate"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${g.i}"/></svg><p class="cat">${esc(g.c)}</p><h3>${esc(g.n)}</h3><dl class="spec">${[...g.s,["ab 3 Miettagen",show(satz(g.p,3))+" pro Tag"],["ab 7 Miettagen",show(satz(g.p,7))+" pro Tag"]].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl><div class="pfoot"><div class="price"><b>${show(g.p)}</b><span>pro Tag, ${mwst()}</span></div><button type="button" class="btn btn-ink" data-book="${g.id}">Verfügbarkeit prüfen</button></div></article>`).join("");
+  const list=GERAETE.filter(g=>(kat==="Alle"||g.c.includes(kat))&&(!q||(g.n+" "+g.c.join(" ")+" "+(g.d||"")).toLowerCase().includes(q)));
+  const cut=kat==="Alle"&&!q&&!alleZeigen&&list.length>VORSCHAU;
+  const zeigen=cut?list.slice(0,VORSCHAU):list;
+  $("#more").hidden=!cut;$("#more-btn").textContent=`Alle ${list.length} Geräte anzeigen`;
+  $("#grid").innerHTML=zeigen.map(g=>`<article class="plate"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${g.i}"/></svg><p class="cat">${esc(g.c.join(", "))}</p><h3>${esc(g.n)}</h3>${g.d?`<p class="desc">${esc(g.d)}</p>`:""}${specRows(g).length?`<dl class="spec">${specRows(g).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`:""}<div class="pfoot"><div class="price">${g.p!=null?`<b>${show(g.p)}</b><span>pro Tag, ${mwst()}</span>`:`<b class="ask">Preis auf Anfrage</b>`}</div><button type="button" class="btn btn-ink" data-book="${g.id}">Verfügbarkeit prüfen</button></div></article>`).join("");
   $("#empty").hidden=list.length>0;
   if(!list.length)$("#empty").textContent=!q&&kat!=="Alle"?`Für ${kat} stellen wir die Geräte gerade ein. Fragen Sie uns gern direkt, was verfügbar ist.`:"Kein passendes Gerät gefunden. Fragen Sie uns einfach, wir sagen Ihnen, was möglich ist.";
 }
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;kat=b.dataset.k;$$(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));renderGrid()});
 $("#search").addEventListener("input",renderGrid);
+$("#more-btn").addEventListener("click",()=>{alleZeigen=true;renderGrid()});
 $("#grid").addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;selectDevice(b.dataset.book);$("#buchen").scrollIntoView();$("#bk-device").focus({preventScroll:true})});
 
 /* Kalender */
@@ -583,13 +674,14 @@ const isLief=()=>$("[name=ueb]:checked").value==="lieferung";
 
 function update(){
   const g=byId(S.id);
-  $("#devprice").textContent=`${show(g.p)} pro Miettag, ab 3 Tagen ${show(satz(g.p,3))}, ab 7 Tagen ${show(satz(g.p,7))}, jeweils ${mwst()}`;
+  const hasP=g.p!=null;
+  $("#devprice").textContent=hasP?`${show(g.p)} pro Miettag, ab 3 Tagen ${show(satz(g.p,3))}, ab 7 Tagen ${show(satz(g.p,7))}, jeweils ${mwst()}`:"Preis auf Anfrage. Den Mietpreis nennen wir Ihnen mit der Bestätigung.";
   const tage=S.start&&S.end?Math.round((S.end-S.start)/864e5)+1:0;
   const lp=isLief()?lieferPreis():0;
-  const r=tage?satz(g.p,tage):g.p;
-  const rows=[["Gerät",g.n],["Zeitraum",tage?`${kurz(S.start)} bis ${kurz(S.end)}`:S.start?`ab ${kurz(S.start)}`:"noch offen"],["Miettage",tage?String(tage):"–"],["Tagespreis",show(r)+(tage>=7?" (ab 7 Tagen)":tage>=3?" (ab 3 Tagen)":"")],["Miete",tage?fmt2(cent(val(r)*tage)):"–"],[isLief()?"Lieferung":"Übergabe",isLief()?(lp===null?"auf Anfrage":show(lp)):"Abholung, kostenlos"]].concat(VERS?[["Versicherung",VERS.kurz]]:[]);
-  const tot=tage?fmt2(cent(cent(val(r)*tage)+(lp?val(lp):0)))+(isLief()&&lp===null?" + Lieferung":""):"–";
-  $("#sum").innerHTML=rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")+`<div class="tot"><dt>Gesamt, ${mwst()}</dt><dd>${esc(tot)}</dd></div>`;
+  const r=hasP?(tage?satz(g.p,tage):g.p):null;
+  const rows=[["Gerät",g.n],["Zeitraum",tage?`${kurz(S.start)} bis ${kurz(S.end)}`:S.start?`ab ${kurz(S.start)}`:"noch offen"],["Miettage",tage?String(tage):"–"],["Tagespreis",hasP?show(r)+(tage>=7?" (ab 7 Tagen)":tage>=3?" (ab 3 Tagen)":""):"auf Anfrage"],["Miete",!tage?"–":hasP?fmt2(cent(val(r)*tage)):"auf Anfrage"],[isLief()?"Lieferung":"Übergabe",isLief()?(lp===null?"auf Anfrage":show(lp)):"Abholung, kostenlos"]].concat(VERS?[["Versicherung",VERS.kurz]]:[]);
+  const tot=!tage?"–":!hasP?"auf Anfrage":fmt2(cent(cent(val(r)*tage)+(lp?val(lp):0)))+(isLief()&&lp===null?" + Lieferung":"");
+  $("#sum").innerHTML=rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")+`<div class="tot"><dt>Gesamt${hasP?", "+mwst():""}</dt><dd>${esc(tot)}</dd></div>`;
   if(loadErr)status("Die Belegung konnte gerade nicht geladen werden. Sie können trotzdem reservieren, wir prüfen die Verfügbarkeit bei der Bestätigung.",true);
   else if(!S.start)status("Klicken Sie im Kalender auf den ersten Miettag.");
   else if(!S.end)status(`Jetzt den letzten Miettag anklicken (erster Miettag: ${kurz(S.start)}). Für eine Tagesmiete denselben Tag noch einmal.`);
@@ -618,7 +710,7 @@ form.addEventListener("submit",async e=>{
   if(!S.start||!S.end){status("Bitte wählen Sie im Kalender den ersten und den letzten Miettag.",true);$("#buchen").scrollIntoView();return}
   if(first){$("#"+first).focus();return}
   const g=byId(S.id),tage=Math.round((S.end-S.start)/864e5)+1,lp=isLief()?lieferPreis():0;
-  const data={geraet_id:g.id,geraet:g.n,von:iso(S.start),bis:iso(S.end),miettage:tage,tagespreis_brutto:satz(g.p,tage),miete_brutto:tage*satz(g.p,tage),miete_netto:Math.round(tage*satz(g.p,tage)/1.19*100)/100,versicherung:VERS?VERS.text:"",preisansicht:netto?"Gewerbe (netto)":"Privat (brutto)",uebergabe:isLief()?"Lieferung":"Abholung",lieferort:isLief()?$("#f-ort").value:"",lieferadresse:isLief()?v("f-str"):"",lieferpreis_brutto:isLief()?lp:0,name:v("f-name"),firma:v("f-firma"),telefon:v("f-tel"),email:v("f-mail"),nachricht:v("f-msg"),gesendet:new Date().toISOString(),quelle:"rebami-website"};
+  const data={geraet_id:g.id,geraet:g.n,von:iso(S.start),bis:iso(S.end),miettage:tage,tagespreis_brutto:g.p!=null?satz(g.p,tage):null,miete_brutto:g.p!=null?tage*satz(g.p,tage):null,miete_netto:g.p!=null?Math.round(tage*satz(g.p,tage)/1.19*100)/100:null,versicherung:VERS?VERS.text:"",preisansicht:netto?"Gewerbe (netto)":"Privat (brutto)",uebergabe:isLief()?"Lieferung":"Abholung",lieferort:isLief()?$("#f-ort").value:"",lieferadresse:isLief()?v("f-str"):"",lieferpreis_brutto:isLief()?lp:0,name:v("f-name"),firma:v("f-firma"),telefon:v("f-tel"),email:v("f-mail"),nachricht:v("f-msg"),gesendet:new Date().toISOString(),quelle:"rebami-website"};
   const btn=$("#send");btn.disabled=true;btn.textContent="Wird gesendet …";
   try{
     if(CONFIG.bookingWebhook){const r=await fetch(CONFIG.bookingWebhook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});if(!r.ok)throw new Error(r.status)}
@@ -661,6 +753,7 @@ const syncVat=()=>$$(".vat button").forEach(b=>b.setAttribute("aria-pressed",Str
 function setVat(n){netto=n;try{localStorage.setItem("rebami-preise",n?"netto":"brutto")}catch(e){}syncVat();setMin();renderGrid();renderZones();drawMap();update()}
 $$(".vat").forEach(v=>v.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setVat(b.dataset.v==="netto")}));
 syncVat();
+if(!hasPrice)$$(".vat").forEach(v=>v.hidden=true);
 
 /* Start */
 renderGrid();
